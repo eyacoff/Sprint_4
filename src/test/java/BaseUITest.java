@@ -42,5 +42,4 @@ public class BaseUITest {
     public void closeBrowser(){
         driver.quit();
     }
-
 }

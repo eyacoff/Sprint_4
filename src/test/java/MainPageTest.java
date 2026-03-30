@@ -1,13 +1,7 @@
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import pages.MainPage;
-
 import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
@@ -23,7 +17,7 @@ public class MainPageTest extends BaseUITest{
         this.expectedAnswer = expectedAnswer;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "{0}: {1}")
     public static Object[][] getData() {
         return new Object[][]{
                 {0, "Сколько это стоит? И как оплатить?",
@@ -52,11 +46,8 @@ public class MainPageTest extends BaseUITest{
 
     @Test
     public void checkListQuestions(){
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver.get(MainPage.URL);
         objMainPage.clickCookieButtonIfVisible();
         assertTrue(objMainPage.checkQuestionAndAnswer(index, expectedQuestion, expectedAnswer));
     }
-
-
-
 }
